@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CardSkeletonComponent } from '../../../shared/components/card-skeleton/card-skeleton.component';
 import { colorsEmptyList } from '../../../shared/data/colors-empty-list.data';
 import { CategoryTagComponent } from '../../../shared/components/category-tag/category-tag.component';
@@ -6,14 +6,18 @@ import { categories } from '../../../shared/data/categories.data';
 import { Category } from '../../../shared/interfaces/category.interface';
 import { PaymentData } from '../../../shared/interfaces/payment-data.interface';
 import { CardComponent } from '../../../shared/components/card/card.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-list',
-  imports: [CardSkeletonComponent, CategoryTagComponent, CardComponent],
+  imports: [CardSkeletonComponent, CategoryTagComponent, CardComponent, ButtonComponent],
   templateUrl: './list.component.html',
   styleUrl: './list.component.scss'
 })
 export class ListComponent implements OnInit {
+  private router = inject(Router);
+
   colorsEmptyList: { id: number; name: string }[] = colorsEmptyList;
   categories: Category[] = categories;
 
@@ -66,5 +70,9 @@ export class ListComponent implements OnInit {
     this.categories = this.categories.filter(c => 
       this.allPayments.some(p => p.categoryId === c.id)
     );
+  }
+
+  goToCreate() {
+    this.router.navigate(['/create']);
   }
 }

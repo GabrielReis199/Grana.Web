@@ -1,0 +1,14 @@
+<div class="button-container">
+    @switch (variant) {
+        @case ('icon') {
+            <button type="button" [class]="variant" [disabled]="disabled">
+                <span class="material-symbols-outlined">{{ icon }}</span>
+            </button>
+        }
+        @default {
+            <button type="button" [class]="variant" [disabled]="disabled">
+                <span>{{ label }}</span>
+            </button>
+        }
+    }
+</div>
