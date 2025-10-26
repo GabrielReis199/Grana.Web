@@ -8,6 +8,7 @@ import { categories } from '../../../shared/data/categories.data';
 import { PaymentMethod } from '../../../shared/interfaces/payment-method.interface';
 import { paymentMethods } from '../../../shared/data/payment-methods.data';
 import { CreatePaymentForm } from '../../../shared/interfaces/create-payment-form.interface';
+import { PaymentsService } from '../payments.service';
 
 @Component({
   selector: 'app-create',
@@ -18,6 +19,7 @@ import { CreatePaymentForm } from '../../../shared/interfaces/create-payment-for
 export class CreateComponent {
   private formBuilderService = inject(FormBuilder);
   private router = inject(Router);
+  private paymentsService = inject(PaymentsService);
 
   protected form = this.formBuilderService.group({
     categoryId: new FormControl<number | null>(null, [Validators.required]),
@@ -63,8 +65,15 @@ export class CreateComponent {
         paymentMethodId: this.form.value.paymentMethodId!,
       }
 
-      console.log('Dados enviados!', formData);
-      this.goToList();
+      this.paymentsService.savePayment(formData).subscribe({
+        next: () => {
+          this.goToList();
+        },
+        error: (error) => {
+          console.error('Erro ao salvar o pagamentos:', error);
+          this.goToList();
+        }
+      });
     }
   }
 }

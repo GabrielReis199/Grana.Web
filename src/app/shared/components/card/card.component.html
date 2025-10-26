@@ -6,7 +6,7 @@
                 <div class="circle" [class]="category"><div [class]="category"></div></div>
                 <span class="description">{{ paymentData.description }}</span>
             </div>
-            <span class="value">{{ paymentData.value }}</span>
+            <span class="value">{{ paymentData.value | currencyBrl }}</span>
         </div>
         <div class="divisor"></div>
         <div class="card-group">
@@ -14,7 +14,7 @@
                 <span class="material-symbols-outlined icon">credit_card</span>
                 <span class="payment-method">{{ paymentMethod }}</span>
             </div>
-            <span class="date">{{ paymentData.createdAt }}</span>
+            <span class="date">{{ paymentData.createdAt | customDate }}</span>
         </div>
     </div>
 </div>

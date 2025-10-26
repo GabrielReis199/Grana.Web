@@ -4,10 +4,12 @@ import { Category } from '../../interfaces/category.interface';
 import { categories } from '../../data/categories.data';
 import { PaymentMethod } from '../../interfaces/payment-method.interface';
 import { paymentMethods } from '../../data/payment-methods.data';
+import { CurrencyBrlPipe } from '../../pipes/currency-brl.pipe';
+import { CustomDatePipe } from '../../pipes/custom-date.pipe';
 
 @Component({
   selector: 'app-card',
-  imports: [],
+  imports: [CurrencyBrlPipe, CustomDatePipe],
   templateUrl: './card.component.html',
   styleUrl: './card.component.scss'
 })

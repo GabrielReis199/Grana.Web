@@ -8,6 +8,7 @@ import { PaymentData } from '../../../shared/interfaces/payment-data.interface';
 import { CardComponent } from '../../../shared/components/card/card.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { Router } from '@angular/router';
+import { PaymentsService } from '../payments.service';
 
 @Component({
   selector: 'app-list',
@@ -17,6 +18,7 @@ import { Router } from '@angular/router';
 })
 export class ListComponent implements OnInit {
   private router = inject(Router);
+  private paymentsService = inject(PaymentsService);
 
   colorsEmptyList: { id: number; name: string }[] = colorsEmptyList;
   categories: Category[] = categories;
@@ -31,28 +33,16 @@ export class ListComponent implements OnInit {
   }
 
   loadPayments() {
-    const payments: PaymentData[] = [
-      {
-        id: 1,
-        categoryId: 2,
-        description: "Compra de supermercado",
-        value: 150.75,
-        paymentMethodId: 1,
-        createdAt: "2024-01-15T10:30:00.000Z"
+    this.paymentsService.getPayments().subscribe({
+      next: (payments) => {
+        this.allPayments = payments;
+        this.filterPayments();
+        this.filterCategories();
       },
-      {
-        id: 2,
-        categoryId: 3,
-        description: "Pagamento de conta de luz",
-        value: 89.90,
-        paymentMethodId: 2,
-        createdAt: "2024-01-16T14:20:00.000Z"
+      error: (error) => {
+        console.error('Erro ao carregar pagamentos:', error);
       }
-    ];
-
-    this.allPayments = payments;
-    this.filterPayments();
-    this.filterCategories();
+    });
   }
 
   onSelectCategory(category: Category) {
